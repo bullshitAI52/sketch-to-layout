@@ -1,3 +1,4 @@
+import os
 """
 ==============================================
   香蕉模型 草图 → 布局图   API 配置文件
@@ -18,12 +19,12 @@ REPLICATE_MODEL = "jagilley/controlnet-canny:aff48af9c68d162388d230a2ab003f68d26
 
 # ── Stability AI ──────────────────────────────────────────────────────
 # 获取 Key: https://platform.stability.ai/account/keys
-STABILITY_API_KEY = "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+STABILITY_API_KEY = os.environ.get("STABILITY_API_KEY", "")
 STABILITY_ENGINE  = "stable-diffusion-xl-1024-v1-0"
 
 # ── OpenAI (DALL-E 3) ─────────────────────────────────────────────────
 # 获取 Key: https://platform.openai.com/api-keys
-OPENAI_API_KEY = "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 
 # ── 通用生成参数 ───────────────────────────────────────────────────────
 DEFAULT_STEPS   = 30
